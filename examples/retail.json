@@ -1,0 +1,14 @@
+{
+  "apiVersion": "sources.prokrust.ai/v1beta1",
+  "kind": "PostgresConnection",
+  "metadata": { "name": "retail-postgres" },
+  "spec": {
+    "host": "reader.db.example.org",
+    "port": 5432,
+    "database": "analytics",
+    "role": "retail_reader",
+    "schemas": ["retail"],
+    "authMode": "clientCertificate",
+    "credentialsSecretRef": { "name": "retail-reader" }
+  }
+}
