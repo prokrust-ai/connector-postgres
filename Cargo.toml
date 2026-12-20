@@ -1,0 +1,33 @@
+[package]
+name = "prokrust-connector-postgres"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.97.1"
+license = "Apache-2.0"
+repository = "https://github.com/prokrust-ai/connector-postgres"
+publish = false
+
+[dependencies]
+arrow = { version = "=58.4.2", default-features = false }
+async-trait = "=0.1.92"
+bytes = "=1.12.1"
+connectrpc = "=0.9.1"
+futures-util = "=0.3.34"
+parquet = { version = "=58.4.2", default-features = false, features = ["arrow", "zstd"] }
+prokrust-connector-sdk = { version = "=0.4.1", git = "https://github.com/prokrust-ai/connector-sdk", rev = "074cdf3f0ef219acd894ba2310793e0be97e232e", features = ["controller"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "=1.0.151"
+serde_json_canonicalizer = "=0.3.2"
+tokio = { version = "=1.53.2", features = ["macros", "rt-multi-thread", "time", "fs", "sync", "io-util"] }
+tokio-postgres = "=0.7.19"
+tokio-postgres-rustls = { version = "=0.14.0", features = ["ring"] }
+
+[dev-dependencies]
+jsonschema = { version = "=0.58.5", default-features = false }
+tempfile = "=3.27.0"
+prokrust-connector-sdk = { version = "=0.4.1", git = "https://github.com/prokrust-ai/connector-sdk", rev = "074cdf3f0ef219acd894ba2310793e0be97e232e", features = ["conformance"] }
+
+[lints.rust]
+unsafe_code = "forbid"

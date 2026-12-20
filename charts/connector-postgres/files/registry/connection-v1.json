@@ -1,0 +1,83 @@
+{
+  "type": "object",
+  "properties": {
+    "host": {
+      "type": "string",
+      "maxLength": 253,
+      "pattern": "^([a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?[.])+[a-z]([-a-z0-9]{0,61}[a-z0-9])?$"
+    },
+    "port": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "database": {
+      "type": "string",
+      "maxLength": 63,
+      "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$"
+    },
+    "role": {
+      "type": "string",
+      "maxLength": 63,
+      "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$"
+    },
+    "schemas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 63,
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+      },
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true
+    },
+    "authMode": {
+      "type": "string",
+      "enum": [
+        "password",
+        "clientCertificate"
+      ]
+    },
+    "credentialsSecretRef": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 253,
+          "pattern": "^[a-z0-9][a-z0-9.-]*[a-z0-9]$|^[a-z0-9]$"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "placementTemplateRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 63,
+          "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+        }
+      }
+    }
+  },
+  "required": [
+    "host",
+    "port",
+    "database",
+    "role",
+    "schemas",
+    "authMode",
+    "credentialsSecretRef"
+  ],
+  "additionalProperties": false
+}
